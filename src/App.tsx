@@ -1,359 +1,281 @@
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 
-const sections = ['About', 'Ventures', 'Experience', 'Research', 'Contact']
-const facts = [
-  ['BASED IN', 'Muscat, Oman'],
-  ['BACKGROUND', 'Philosophy + Computer Science'],
-  ['OPEN TO', 'Europe & the Americas'],
-]
-const stats = [
-  ['2', 'Ventures founded'],
-  ['1,600+', 'Clients supported'],
+const focusAreas = [
+  ['⚙️', 'AI Product Building', 'Designing workflow products that help teams coordinate people, tools, and AI in everyday operations.'],
+  ['🧭', 'Responsible AI', 'Building with human oversight, accountability, and practical safeguards from the start.'],
+  ['🔬', 'AI Governance Research', 'Exploring institutional responsibility and readiness for responsible AI adoption.'],
+  ['🤝', 'Consulting & Leadership', 'Turning strategy into systems through hands-on leadership, training, and advisory work.'],
 ]
 
-type Detail = { title: string; label: string; summary: string; detail: string; stage?: string }
-
-const ventures: Detail[] = [
-  {
-    label: 'Flagship Product', title: 'Tizee Flow', stage: 'Prototype & early validation',
-    summary: 'An operational coordination product for enquiry intake, records, AI-assisted response drafting, human approval, follow-ups, and reporting.',
-    detail: 'A team can capture an enquiry, draft a response with AI assistance, and route it to a person for approval before following up. The prototype brings those steps together with the records and reporting that support them.',
-  },
-  {
-    label: 'Healthcare Concept', title: 'Tizee PHC', stage: 'Discovery & feasibility',
-    summary: 'A proposed primary-healthcare workflow coordination application focused on frontline process support — not clinical decision-making.',
-    detail: 'Discovery focuses on how frontline teams coordinate everyday work: who owns the next step, what needs a handoff, and where information gets lost. Clinical decisions remain outside the scope of the concept.',
-  },
-  {
-    label: 'Education Concept', title: 'Tizee EduOS', stage: 'Early requirements',
-    summary: 'A proposed school operations application designed to improve coordination, administration, and day-to-day workflow visibility.',
-    detail: 'Early requirements focus on the administrative side of running a school, including how staff see pending work, share responsibilities, and follow up on day-to-day tasks.',
-  },
+const ventures = [
+  ['HEALTHCARE CONCEPT', 'Tizee PHC', 'A proposed primary-healthcare workflow coordination app focused on frontline process support — not clinical decision-making.', 'Tizee AI Ops · Discovery'],
+  ['EDUCATION CONCEPT', 'Tizee EduOS', 'A proposed school operations application designed to improve coordination, administration, and day-to-day workflow visibility.', 'Tizee AI Ops · Early requirements'],
+  ['CONSULTING VENTURE', 'Tizee Consult', 'An education consultancy that supported 1,600+ clients with international education and career mobility guidance.', 'Founded 2025 · Nigeria'],
 ]
 
-const workflow: Detail[] = [
-  {
-    label: 'Automated', title: 'Enquiry intake & routing',
-    summary: 'Capture enquiries and route them to the right team for action.',
-    detail: 'The intake record gives the receiving team a place to track the request and its next step.',
-  },
-  {
-    label: 'Human approval required', title: 'AI-assisted response draft',
-    summary: 'A team member reviews the AI-assisted draft before the response is sent.',
-    detail: 'The reviewer can revise the draft or approve it for sending; the AI does not send a response on its own.',
-  },
-  {
-    label: 'Follow-up', title: 'Follow-up tracking & reporting',
-    summary: 'Track pending follow-ups and report on their progress in one place.',
-    detail: 'Teams can see which requests still need attention and which are ready to close.',
-  },
+const roles = [
+  ['Chief Executive Officer', 'Tizee AI Ops · Muscat, Oman', '2026 – Present'],
+  ['Founder / Project Manager', 'Tizee Consult Ltd · Nigeria', '2025 – Present'],
+  ['Coordinator', '3600 Seconds of AI Ethics × Culture Lab', '2026 – Present'],
+  ['Peer Reviewer', 'Springer Nature', '2025 – Present'],
+  ['Public Administration Manager', 'Divine Providence International School', '2023 – 2025'],
 ]
 
-const experience = [
-  ['Aug 2026 – Present', 'Tizee AI Ops · Muscat, Oman', 'Chief Executive Officer', 'Leading product direction for Tizee Flow and discovery for Tizee PHC and Tizee EduOS. Building workflow technology that coordinates people, AI tools, and operations with human oversight.'],
-  ['May 2025 – Present', 'Tizee Consult Ltd · Nigeria', 'Founder / Project Manager', 'Founded an education consultancy supporting international education and career mobility. Advised 1,600+ clients, coordinated 6 mentorship programmes, and led a 23-member cross-functional team.'],
-  ['Sep 2026 – Present', '3600 Seconds of AI Ethics × Culture Lab', 'Coordinator', 'Coordinating a West Africa pilot bringing researchers and practitioners together to discuss AI ethics, culture, governance, and regional impact.'],
-  ['Sep 2023 – Feb 2025', 'Divine Providence International School', 'Public Administration Manager', 'Managed academic administration for 300+ students and supervised a 32-member staff team, strengthening operations, records, and policy implementation.'],
+const community = [
+  { id: 'research', icon: '📚', title: 'Research & Publications', description: 'Work on responsible AI, institutional responsibility, and governance — including a peer-reviewed paper under review and an accepted presentation at NTU Singapore.', action: 'View research →' },
+  { id: 'community', icon: '🎤', title: 'Talks & Community', description: 'Coordinating the 3600 Seconds of AI Ethics × Culture Lab (West Africa pilot), bringing researchers and practitioners together on AI ethics and culture.', action: 'See community work →' },
+  { id: 'contact', icon: '🤝', title: 'Work with Anthony', description: 'Open to product collaborations, research conversations, speaking, and opportunities across Europe and the Americas.', action: 'Get in touch →' },
 ]
 
-const research: Detail[] = [
-  {
-    label: 'Under peer review', title: 'Can Responsible AI Exist Without Responsible Institutions?',
-    summary: 'An institutional responsibility framework for AI governance, examining how responsibility should be distributed across organisations deploying AI.',
-    detail: 'The paper looks beyond individual users or technical safeguards and asks how institutions should assign responsibility when AI decisions involve multiple people and teams.',
-  },
-  {
-    label: 'Accepted presentation · NTU Singapore', title: 'Institutional Readiness for Responsible AI in the Public Sector',
-    summary: 'Governance challenges in developing countries and what institutional readiness means for responsible AI adoption.',
-    detail: 'The presentation considers what public organisations need in place before adopting AI responsibly, with attention to the governance context in developing countries.',
-  },
-  {
-    label: 'Published · SSRN (2021)', title: 'Rethinking the Socio-Juristic Challenges of Artificial Intelligence in Hubert Dreyfus',
-    summary: 'Undergraduate research exploring AI through philosophical and socio-juristic lenses.',
-    detail: 'This work places Hubert Dreyfus’s philosophy of AI in conversation with the social and legal questions that arise as institutions use these systems.',
-  },
-  {
-    label: 'Aug 2025 – Present', title: 'Peer Reviewer, Springer Nature',
-    summary: 'Reviewing scholarship in Responsible AI, AI governance, philosophy of technology, and responsible innovation.',
-    detail: 'The reviewing work spans how AI is governed, how technology shapes institutions, and what it means to innovate responsibly.',
-  },
+const workflow = [
+  ['Enquiry intake & routing', 'Automated'],
+  ['AI-assisted response draft', 'Human approval required'],
+  ['Follow-up tracking & reporting', 'Live'],
 ]
 
-const contacts = [
-  { label: 'EMAIL', text: 'anthony@tizeeconsults.com', href: 'mailto:anthony@tizeeconsults.com' },
-  { label: 'PHONE', text: '+968 7644 2046', href: 'tel:+96876442046' },
-  { label: 'LOCATION', text: 'Muscat, Oman (Open to relocation)' },
-  { label: 'LINKEDIN', text: 'linkedin.com/in/anthony-akpan', href: 'https://www.linkedin.com/in/anthony-akpan' },
-]
+const intro = 'I’m Anthony Anthony Akpan, founder of Tizee AI Ops. I design practical workflow systems and research responsible AI governance — helping teams use technology with clarity, accountability, and real-world impact.'
+const phone = '+968 7644 2046'
+const phoneLink = 'tel:+96876442046'
+const linkedIn = 'https://www.linkedin.com/search/results/people/?keywords=Anthony%20Akpan%20Tizee'
+const cv = `data:text/plain;charset=utf-8,${encodeURIComponent([
+  'Anthony Anthony Akpan', 'AI Product Builder • Responsible AI Researcher', intro, `Muscat, Oman | ${phone}`, '',
+  'EXPERIENCE', ...roles.map(([title, organization, dates]) => `${title}\n${organization} | ${dates}\n`),
+  'SELECTED WORK', 'Tizee Flow — AI-assisted workflow coordination with human approvals.',
+  ...ventures.map(([, title, description, status]) => `${title} — ${description}\n${status}\n`),
+  'RESEARCH & COMMUNITY', ...community.slice(0, 2).map(({ title, description }) => `${title}\n${description}\n`),
+].join('\n'))}`
 
-const cv = [
-  'Anthony Anthony Akpan',
-  'Founder · AI Builder · Researcher',
-  ...contacts.map(({ text }) => text),
-  '',
-  'EXPERIENCE',
-  ...experience.map(([date, place, role, summary]) => `${role} | ${place} | ${date}\n${summary}\n`),
-  'SELECTED WORK',
-  ...ventures.map(({ title, summary }) => `${title} — ${summary}`),
-  '',
-  'RESEARCH & PUBLICATIONS',
-  ...research.map(({ label, title, summary }) => `${title} (${label}) — ${summary}`),
-].join('\n')
+const wrap = 'mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-[clamp(48px,8.333vw,120px)]'
+const heading = 'font-bold text-[30px] leading-[1.21] tracking-[-.015em] sm:text-[38px]'
+const card = 'rounded-2xl border border-edge bg-white'
+const button = 'inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3.5 text-center text-sm leading-5 font-medium transition-colors'
+const primary = `${button} bg-accent text-white hover:bg-[#2048c3]`
+const outline = `${button} border border-[#dbdee5] bg-white text-ink hover:bg-[#f0f3fc]`
+const textLink = 'inline-flex min-h-11 items-center text-sm leading-5 font-medium text-accent underline-offset-4 hover:underline'
 
-function downloadCv() {
-  const url = URL.createObjectURL(new Blob([cv], { type: 'text/plain;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'Anthony-Akpan-CV.txt'
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`text-[11px] leading-[14px] font-semibold tracking-[.07em] text-accent ${className}`}>{children}</p>
 }
 
-const wrap = 'mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-[120px]'
-const sectionSpace = 'py-16 md:py-20 xl:py-[104px]'
-const eyebrow = 'font-semi font-semibold text-[11px] leading-[14px] tracking-[.08em]'
-const fieldLabel = 'font-semi font-semibold text-[10px] leading-[14px] tracking-[.08em] text-muted'
-const sectionTitle = 'font-display font-bold text-[34px] leading-[1.18] tracking-[-.02em] md:text-[42px] md:leading-[50px]'
-const cta = 'inline-flex min-h-[50px] items-center justify-center rounded-[6px] px-[26px] py-[14px] font-medium-face text-[14px] leading-5 font-medium transition-colors'
-
-function Heading({ label, children, dark = false }: { label: string; children: React.ReactNode; dark?: boolean }) {
+function WorkflowPreview() {
   return (
-    <>
-      <p className={`${eyebrow} ${dark ? 'text-dark-accent' : 'text-accent'}`}>{label}</p>
-      <h2 className={sectionTitle}>{children}</h2>
-    </>
-  )
-}
-
-function Portrait() {
-  const [failed, setFailed] = useState(false)
-  return (
-    <figure className="flex w-full max-w-[440px] flex-col gap-4">
-      <div className="relative aspect-[11/14] overflow-hidden rounded-lg border border-line bg-[#e5e9ec]">
-        {failed ? (
-          <p className="grid h-full place-items-center p-5 text-center text-copy">Portrait of Anthony Akpan unavailable.</p>
-        ) : (
-          <img className="absolute inset-0 h-full w-full object-cover" src="/assets/e56d2dac0360277d.png" alt="Anthony Akpan in a blue suit and glasses" width={800} height={800} onError={() => setFailed(true)} />
-        )}
+    <div className="bg-tint p-5 sm:p-8 xl:p-10">
+      <div className="min-h-[340px] overflow-hidden rounded-[14px] border border-[#d6def5] bg-white">
+        <div className="flex items-center gap-2.5 border-b border-[#e5e8f5] bg-[#f5f7ff] px-4 py-3.5">
+          <div className="flex shrink-0 gap-[5px]" aria-hidden="true">
+            {['bg-[#ff9999]', 'bg-[#ffd673]', 'bg-[#8cd19e]'].map(color => <span key={color} className={`size-2 rounded-full ${color}`} />)}
+          </div>
+          <p className="text-xs leading-4 font-medium text-muted">Tizee Flow — workflow dashboard</p>
+        </div>
+        <div className="flex flex-col gap-3.5 p-4 sm:p-6">
+          <p className="max-w-[400px] text-xl leading-7 font-semibold">Coordinate enquiries, records & follow-ups</p>
+          <ul className="grid gap-3.5">
+            {workflow.map(([task, status]) => (
+              <li key={task} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-[10px] bg-paper px-3.5 py-3">
+                <span className="text-[13px] leading-[18px] font-medium">{task}</span>
+                <span className="rounded-full bg-tint px-2.5 py-1 text-[10px] leading-[14px] font-semibold text-accent">{status}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <figcaption className="flex items-center gap-2.5 font-medium-face text-[13px] leading-[18px] font-medium text-copy">
-        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#33b873]" />
-        Currently building Tizee AI Ops
-      </figcaption>
-    </figure>
+    </div>
   )
 }
 
 export default function App() {
-  const [detail, setDetail] = useState<Detail | null>(null)
+  const [portraitFailed, setPortraitFailed] = useState(false)
+  const [panel, setPanel] = useState('research')
+  const [copied, setCopied] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const opener = useRef<HTMLButtonElement | null>(null)
+  const trigger = useRef<HTMLButtonElement | null>(null)
+  const details = community.find(item => item.id === panel)
 
-  function openDetail(item: Detail, trigger: HTMLButtonElement) {
-    opener.current = trigger
-    setDetail(item)
+  function openPanel(id: string, source: HTMLButtonElement) {
+    setPanel(id)
+    setCopied(false)
+    trigger.current = source
     dialog.current?.showModal()
   }
 
   return (
     <div id="top" className="min-h-dvh bg-paper text-ink">
-      <header className={`${wrap} flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-3 sm:py-[18px]`}>
-        <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 font-display text-[20px] leading-6 font-bold tracking-[-.01em]">
-          Anthony Akpan <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-        </a>
-        <nav aria-label="Portfolio sections" className="flex flex-wrap gap-x-4 sm:gap-x-7">
-          {sections.map((name) => (
-            <a key={name} href={`#${name.toLowerCase()}`} className="inline-flex min-h-11 items-center font-medium-face text-[14px] leading-5 font-medium text-copy hover:text-ink hover:underline hover:underline-offset-4">
-              {name}
-            </a>
-          ))}
+      <header className="border border-edge bg-white">
+        <nav aria-label="Main navigation" className={`${wrap} flex min-h-[70px] flex-wrap items-center justify-between gap-x-5 py-2.5 sm:py-3`}>
+          <a href="#top" className="inline-flex min-h-11 items-center text-xl leading-6 font-bold tracking-[-.01em]">Anthony Akpan</a>
+          <ul className="flex flex-wrap items-center gap-x-5 sm:gap-x-7">
+            {['About', 'Work', 'Research', 'Contact'].map(label => (
+              <li key={label}><a className="inline-flex min-h-11 items-center text-sm leading-5 font-medium text-muted hover:text-accent" href={`#${label.toLowerCase()}`}>{label}</a></li>
+            ))}
+          </ul>
         </nav>
       </header>
 
       <main>
-        <section aria-labelledby="hero-title" className={`${wrap} grid items-start gap-10 pt-9 pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,36.6667%)] md:gap-10 md:pt-[72px] md:pb-[88px] xl:gap-[72px]`}>
-          <div className="flex min-w-0 flex-col items-start gap-7 md:pt-5">
-            <p className={`${eyebrow} flex items-center gap-2.5 text-accent`}>
-              <span aria-hidden="true" className="h-0.5 w-7 shrink-0 rounded bg-accent" />
-              FOUNDER · AI BUILDER · RESEARCHER
-            </p>
-            <h1 id="hero-title" className="font-display text-[clamp(2.25rem,4.45vw,4rem)] leading-[1.125] font-bold tracking-[-.03em]">
-              Building practical AI<br className="hidden xl:block" />{' '}for real-world<br className="hidden xl:block" />{' '}operations.
+        <section aria-labelledby="intro" className={`${wrap} grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,35.833%)] lg:gap-[clamp(32px,5vw,72px)] lg:py-[84px]`}>
+          <div className="flex flex-col items-start gap-6">
+            <Eyebrow>AI PRODUCT BUILDER • RESPONSIBLE AI RESEARCHER</Eyebrow>
+            <h1 id="intro" className="text-[clamp(34px,4.03vw,58px)] leading-[1.138] font-bold tracking-[-.025em]">
+              Building AI products<br className="hidden xl:block" />{' '}people and organisations<br className="hidden xl:block" />{' '}can trust.
             </h1>
-            <p className="font-normal-face text-[18px] leading-[31px] text-copy">
-              I'm Anthony Anthony Akpan — founder of Tizee AI Ops, building workflow technology that helps organisations coordinate people, tools, and AI. My work sits at the intersection of product, research, and responsible AI governance.
-            </p>
+            <p className="text-lg leading-[31px] text-muted">{intro}</p>
             <div className="flex flex-wrap gap-3.5 pt-2">
-              <a href="#ventures" className={`${cta} bg-ink text-white hover:bg-[#383835]`}>View my work</a>
-              <a href="#research" className={`${cta} border border-ink/25 hover:bg-[#efede7]`}>Read my research</a>
-              <button type="button" onClick={downloadCv} className={`${cta} cursor-pointer border border-ink/25 hover:bg-[#efede7]`}>Download my CV</button>
+              <a href="#contact" className={primary}>Contact me</a>
+              <a href={cv} download="Anthony-Akpan-CV.txt" className={outline}>Download my CV</a>
             </div>
-            <dl className="flex flex-wrap gap-x-10 gap-y-4 pt-3 md:pt-5">
-              {facts.map(([label, value]) => (
-                <div key={label} className="flex flex-col gap-1.5">
-                  <dt className={fieldLabel}>{label}</dt>
-                  <dd className="font-medium-face text-[14px] leading-5 font-medium">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2 pt-3.5 text-[13px] leading-[18px] text-muted">
+              <span className="inline-flex items-center gap-2 font-medium"><span aria-hidden="true" className="size-2 rounded-full bg-[#33b873]" />Available for collaborations</span>
+              <span aria-hidden="true" className="hidden text-[#9499a3] xl:inline">•</span>
+              <span>Based in Muscat, Oman · Open to Europe & Americas</span>
+            </div>
           </div>
-          <Portrait />
-        </section>
-
-        <div className="bg-dark text-white">
-          <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-9 xl:py-11`}>
-            <p className="max-w-[760px] flex-[1_1_500px] font-medium-face text-[24px] leading-9 font-medium">
-              I build systems that make AI useful, responsible, and grounded in real institutional needs.
-            </p>
-            <dl className="flex flex-wrap gap-8">
-              {stats.map(([value, label]) => (
-                <div key={label} className="flex flex-col gap-1">
-                  <dt className="order-2 font-normal-face text-[12px] leading-4 text-[#b2b2ad]">{label}</dt>
-                  <dd className="font-display text-[28px] leading-[34px] font-bold">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <section id="about" className={`${wrap} ${sectionSpace} grid items-start gap-8 md:grid-cols-[minmax(0,30%)_minmax(0,1fr)] xl:gap-[88px]`}>
-          <div className="flex flex-col gap-4">
-            <p className={`${eyebrow} text-accent`}>01 / ABOUT</p>
-            <h2 className="max-w-[340px] font-display text-[34px] leading-[1.2] font-bold tracking-[-.02em] md:text-[40px] md:leading-[48px]">
-              A builder with a<br className="hidden xl:block" />{' '}research mindset.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-[22px] font-normal-face text-[17px] leading-[30px] text-copy">
-            <p>I’m a founder, researcher, and emerging technology leader focused on practical ways organisations can use and govern AI. With a background in Philosophy and ongoing studies in Computer Science, I bring both critical thinking and technical curiosity to the products I build.</p>
-            <p>At Tizee AI Ops, I’m developing Tizee Flow — a workflow coordination product designed to help organisations manage enquiries, records, follow-ups, and AI-assisted operations with human oversight. I’m also leading discovery for Tizee PHC and Tizee EduOS, exploring how AI can support healthcare and education workflows responsibly.</p>
-            <p>My research examines institutional responsibility for AI, especially in contexts where governance structures are still evolving. I’m interested in solutions that are not just innovative, but useful, accountable, and context-sensitive.</p>
-          </div>
-        </section>
-
-        <section id="ventures" className="bg-white">
-          <div className={`${wrap} ${sectionSpace} flex flex-col gap-8 xl:gap-12`}>
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <div className="flex flex-col gap-3.5">
-                <Heading label="02 / WHAT I'M BUILDING">Ventures &amp; products<br />in motion.</Heading>
+          <figure className="grid w-full max-w-[430px] gap-4">
+            <div className="aspect-[43/52] overflow-hidden rounded-3xl border border-edge bg-[#e5e8ed]">
+              {portraitFailed
+                ? <div className="grid h-full place-items-center p-4 text-center text-sm text-muted">Portrait of Anthony Akpan unavailable</div>
+                : <img alt="Anthony Akpan" src="/assets/e56d2dac0360277d.png" width={800} height={800} onError={() => setPortraitFailed(true)} className="size-full object-cover" />}
+            </div>
+            <figcaption className="flex items-center gap-3.5 rounded-[14px] border border-edge bg-white px-[18px] py-4">
+              <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-tint text-[13px] leading-4 font-bold text-accent">AI</span>
+              <div className="grid gap-0.5">
+                <p className="text-sm leading-5 font-semibold">Founder, Tizee AI Ops</p>
+                <p className="text-xs leading-[18px] text-muted">Building Tizee Flow & responsible AI systems</p>
               </div>
-              <p className="max-w-[340px] font-normal-face text-[16px] leading-[26px] text-copy">Early-stage products shaped by real workflow problems in operations, healthcare, and education.</p>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="about" aria-labelledby="focus-title" className="bg-white">
+          <div className={`${wrap} grid gap-8 py-14 lg:py-[88px]`}>
+            <div className="mx-auto grid justify-items-center gap-3 text-center">
+              <Eyebrow>WHAT I DO</Eyebrow>
+              <h2 id="focus-title" className={heading}>Where product, research, and impact meet</h2>
+              <p className="max-w-[680px] leading-[26px] text-muted">I work across AI product building, operations, and governance to create solutions that are practical and responsible.</p>
             </div>
-            <ul className="grid gap-5 md:grid-cols-3">
-              {ventures.map((item) => (
-                <li key={item.title} className="group relative flex min-w-0 flex-col items-start gap-[18px] rounded border border-line bg-paper p-6 transition-colors hover:border-accent focus-within:border-accent xl:p-8">
-                  <span className="rounded-full bg-[#faede8] px-[15px] py-[9px] font-medium-face text-[12px] leading-4 font-medium text-accent">{item.label}</span>
-                  <h3 className="font-semi text-[26px] leading-[34px] font-semibold">
-                    <button type="button" aria-haspopup="dialog" onClick={(event) => openDetail(item, event.currentTarget)} className="cursor-pointer text-left after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:outline-offset-2 group-hover:underline group-hover:underline-offset-4">
-                      {item.title}
-                    </button>
-                  </h3>
-                  <p className="font-normal-face text-[15px] leading-[25px] text-copy">{item.summary}</p>
-                  <p className="font-medium-face text-[12px] leading-[18px] font-medium text-muted">{item.stage}</p>
-                </li>
+            <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {focusAreas.map(([icon, title, copy]) => (
+                <article key={title} className="grid gap-3.5 rounded-2xl border border-edge bg-paper px-6 py-7">
+                  <span aria-hidden="true" className="grid size-12 place-items-center rounded-xl bg-tint text-lg leading-[22px] font-bold text-accent">{icon}</span>
+                  <h3 className="text-xl leading-7 font-semibold">{title}</h3>
+                  <p className="text-sm leading-[23px] text-muted">{copy}</p>
+                </article>
               ))}
-            </ul>
-            <section aria-labelledby="workflow-title" className="rounded border border-line bg-paper p-6 xl:p-8">
-              <h3 id="workflow-title" className="font-semi text-[22px] leading-8 font-semibold">Tizee Flow workflow preview</h3>
-              <p className="mt-2 text-sm leading-6 text-copy">Explore the steps in an example enquiry. This preview does not process live requests.</p>
-              <ol className="mt-5 grid gap-3 md:grid-cols-3">
-                {workflow.map((step, index) => (
-                  <li key={step.title} className="min-w-0">
-                    <button type="button" aria-haspopup="dialog" onClick={(event) => openDetail(step, event.currentTarget)} className="flex min-h-11 w-full cursor-pointer flex-col items-start gap-2 rounded border border-line bg-white p-4 text-left hover:border-ink/50 hover:bg-[#efede7]">
-                      <span className="font-medium-face text-xs leading-4 font-medium text-[#a13e25]">{index + 1} · {step.label}</span>
-                      <span className="font-semi text-sm leading-5 font-semibold">{step.title}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            </div>
           </div>
         </section>
 
-        <section id="experience" className={`${wrap} ${sectionSpace} flex flex-col gap-7 xl:gap-11`}>
-          <Heading label="03 / EXPERIENCE">Where I've led,<br />built, and taught.</Heading>
-          <ul className="divide-y divide-line">
-            {experience.map(([date, place, role, summary]) => (
-              <li key={role} className="grid gap-3 py-7 md:grid-cols-[minmax(0,23.3333%)_minmax(0,1fr)] md:gap-12">
-                <div className="flex flex-col gap-1.5">
-                  <p className="font-semi text-[13px] leading-[18px] font-semibold text-accent">{date}</p>
-                  <p className="font-normal-face text-[14px] leading-[22px] text-muted">{place}</p>
-                </div>
-                <div className="flex min-w-0 flex-col gap-2">
-                  <h3 className="font-semi text-[22px] leading-[30px] font-semibold">{role}</h3>
-                  <p className="font-normal-face text-[15px] leading-[25px] text-copy">{summary}</p>
-                </div>
-              </li>
+        <section id="work" aria-labelledby="work-title" className={`${wrap} grid gap-9 py-14 lg:py-24`}>
+          <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div className="grid gap-3"><Eyebrow>SELECTED WORK</Eyebrow><h2 id="work-title" className={heading}>Things I’m building & leading</h2></div>
+            <p className="max-w-[280px] text-[15px] leading-6 text-muted">A mix of AI products, ventures, and real-world systems.</p>
+          </header>
+          <article className="grid overflow-hidden rounded-[20px] border border-edge bg-white lg:grid-cols-[minmax(0,46.667%)_minmax(0,1fr)]">
+            <WorkflowPreview />
+            <div className="flex flex-col items-start gap-[18px] p-6 sm:p-8 xl:p-11">
+              <Eyebrow>FEATURED VENTURE</Eyebrow>
+              <h3 className="text-[34px] leading-[1.2] font-bold tracking-[-.015em] sm:text-[40px]">Tizee Flow</h3>
+              <p className="max-w-[500px] leading-7 text-muted">An operational coordination product that helps organisations manage enquiries, records, AI-assisted response drafting, human approvals, follow-ups, and reporting in one place.</p>
+              <ul className="flex flex-wrap gap-2">
+                {['AI Ops', 'Workflow Systems', 'Human-in-the-loop'].map(tag => <li key={tag} className="rounded-full border border-edge bg-paper px-3 py-[7px] text-xs leading-4 font-medium text-muted">{tag}</li>)}
+              </ul>
+              <p className="text-[13px] leading-5 font-medium text-accent">Founder & CEO · Tizee AI Ops (2026 – Present)</p>
+            </div>
+          </article>
+          <div className="grid items-start gap-5 md:grid-cols-3">
+            {ventures.map(([label, title, copy, status]) => (
+              <article key={title} className={`${card} grid gap-3.5 p-7`}>
+                <Eyebrow className="!text-[10px]">{label}</Eyebrow>
+                <h3 className="text-2xl leading-8 font-semibold">{title}</h3>
+                <p className="max-w-[300px] text-sm leading-6 text-muted">{copy}</p>
+                <p className="text-xs leading-[18px] font-medium text-[#9499a3]">{status}</p>
+              </article>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <section id="research" className="bg-dark text-white">
-          <div className={`${wrap} ${sectionSpace} flex flex-col gap-7 xl:gap-11`}>
-            <Heading label="04 / RESEARCH & PUBLICATIONS" dark>Thinking critically about<br />responsible AI.</Heading>
-            <ul className="divide-y divide-white/[.12]">
-              {research.map((item) => (
-                <li key={item.title} className="group relative grid gap-3 py-7 md:grid-cols-[minmax(0,21.6667%)_minmax(0,1fr)] md:gap-10">
-                  <p className="font-medium-face text-[12px] leading-[18px] font-medium text-dark-accent">{item.label}</p>
-                  <div className="flex min-w-0 flex-col gap-2">
-                    <h3 className="font-semi text-[20px] leading-[30px] font-semibold">
-                      <button type="button" aria-haspopup="dialog" onClick={(event) => openDetail(item, event.currentTarget)} className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-2 group-hover:text-[#f5b39e] group-hover:underline group-hover:underline-offset-4">
-                        {item.title}
-                      </button>
-                    </h3>
-                    <p className="font-normal-face text-[14px] leading-6 text-[#b8b8b2]">{item.summary}</p>
-                  </div>
+        <section aria-labelledby="roles-title" className="bg-white">
+          <div className={`${wrap} grid items-start gap-8 py-14 lg:grid-cols-[minmax(0,35%)_minmax(0,1fr)] lg:gap-16 lg:py-24`}>
+            <div className="grid gap-3.5">
+              <Eyebrow>CURRENT ROLES & EXPERIENCE</Eyebrow>
+              <h2 id="roles-title" className={heading}>Building, leading,<br /> and contributing.</h2>
+              <p className="max-w-[380px] leading-[27px] text-muted">A snapshot of the roles where I build products, lead teams, and contribute to the AI ethics community.</p>
+            </div>
+            <ul className="divide-y divide-edge">
+              {roles.map(([title, place, dates]) => (
+                <li key={title} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-5">
+                  <div className="grid gap-1"><h3 className="text-lg leading-[26px] font-semibold">{title}</h3><p className="text-sm leading-[22px] text-muted">{place}</p></div>
+                  <p className="text-[13px] leading-5 font-medium text-accent">{dates}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section id="contact" className={`${wrap} flex flex-col items-start gap-8 pt-16 pb-12 md:flex-row md:justify-between xl:gap-20 xl:pt-24 xl:pb-14`}>
-          <div className="flex min-w-0 flex-1 flex-col gap-5">
-            <p className={`${eyebrow} text-accent`}>05 / CONTACT</p>
-            <h2 className="font-display text-[36px] leading-[1.2] font-bold tracking-[-.02em] xl:text-[48px] xl:leading-[58px]">
-              Let’s build something<br className="hidden lg:block" />{' '}useful and responsible.
-            </h2>
-            <p className="max-w-[560px] font-normal-face text-[17px] leading-7 text-copy">Open to collaborations, research conversations, product partnerships, and opportunities across Europe and the Americas.</p>
-          </div>
-          <dl className="flex w-full max-w-fit flex-col gap-4 md:pt-10">
-            {contacts.map(({ label, text, href }) => (
-              <div key={label} className="relative flex flex-col gap-1">
-                <dt className={fieldLabel}>{label}</dt>
-                <dd className="font-normal-face text-[15px] leading-[22px] break-words">
-                  {href ? <a className="after:absolute after:inset-x-0 after:-top-0.5 after:min-h-11 hover:underline hover:underline-offset-4 focus-visible:after:outline-2 focus-visible:after:outline-offset-2" href={href}>{text}</a> : text}
-                </dd>
-              </div>
+        <section id="research" aria-labelledby="research-title" className={`${wrap} grid gap-8 py-14 lg:pt-[88px] lg:pb-24`}>
+          <header className="grid justify-items-center gap-3 text-center"><Eyebrow>RESEARCH & COMMUNITY</Eyebrow><h2 id="research-title" className={heading}>Beyond the products</h2></header>
+          <div className="grid items-start gap-5 md:grid-cols-3">
+            {community.map(({ id, icon, title, description, action }) => (
+              <article key={id} className={`${card} flex flex-col items-start gap-3.5 px-7 py-[30px]`}>
+                <span aria-hidden="true" className="text-[28px] leading-8">{icon}</span>
+                <h3 className="text-[22px] leading-[30px] font-semibold">{title}</h3>
+                <p className="max-w-[300px] text-sm leading-6 text-muted">{description}</p>
+                {id === 'contact'
+                  ? <a className={`${textLink} -my-3`} href="#contact">{action}</a>
+                  : <button type="button" aria-haspopup="dialog" className={`${textLink} -my-3 cursor-pointer text-left`} onClick={event => openPanel(id, event.currentTarget)}>{action}</button>}
+              </article>
             ))}
-          </dl>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title" className="bg-[#1a1f29] text-white">
+          <div className={`${wrap} flex flex-col items-start gap-8 py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-[60px] lg:py-[88px]`}>
+            <div className="grid gap-[18px]">
+              <Eyebrow className="!text-[#abc2ff]">LET'S CONNECT</Eyebrow>
+              <h2 id="contact-title" className="text-[34px] leading-[1.227] font-bold tracking-[-.015em] sm:text-[44px]">Have an idea, project,<br className="hidden sm:block" /> or collaboration in mind?</h2>
+              <p className="max-w-[560px] leading-7 text-[#bdc4d1]">I’m open to AI product collaborations, research partnerships, speaking, and global opportunities.</p>
+            </div>
+            <div className="flex shrink-0 flex-col items-start gap-3">
+              <div className="flex flex-wrap gap-3.5">
+                <button type="button" aria-haspopup="dialog" className={`${primary} cursor-pointer !rounded-[10px] !py-[15px]`} onClick={event => openPanel('contact', event.currentTarget)}>Contact me</button>
+                <a className={`${button} !rounded-[10px] bg-[#030817] !py-[15px] text-white hover:bg-[#0c1427]`} href={linkedIn} target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+              </div>
+              <a href={phoneLink} className="inline-flex min-h-11 items-center text-sm leading-[22px] text-[#c7ccd6] hover:underline">Phone: {phone}</a>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className={`${wrap} pt-6 pb-3`}>
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-5 font-normal-face text-[13px] leading-[18px] text-muted">
-          <p>© 2026 Anthony Anthony Akpan</p>
+      <footer className="bg-[#141a24] text-[#9ea6b2]">
+        <div className={`${wrap} flex flex-wrap justify-between gap-x-8 gap-y-2 pt-6 pb-7 text-[13px] leading-[18px]`}>
+          <p>© {new Date().getFullYear()} Anthony Anthony Akpan. All rights reserved.</p>
           <p>Founder · AI Builder · Researcher</p>
         </div>
       </footer>
 
-      <dialog
-        ref={dialog}
-        aria-labelledby="detail-title"
-        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}
-        onClose={() => { setDetail(null); opener.current?.focus() }}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-y-auto rounded-lg border border-line bg-paper p-0 text-ink shadow-xl backdrop:bg-dark/70"
-      >
-        {detail && (
-          <div className="flex flex-col items-start gap-4 p-6 sm:p-9">
-            <p className="font-medium-face text-sm font-medium text-[#a13e25]">{detail.label}</p>
-            <h2 id="detail-title" className="font-display text-[28px] leading-tight font-bold tracking-[-.02em]">{detail.title}</h2>
-            <p className="font-normal-face text-[16px] leading-7 text-copy">{detail.summary}</p>
-            <p className="font-normal-face text-[16px] leading-7 text-copy">{detail.detail}</p>
-            {detail.stage && <p className="font-medium-face text-sm font-medium text-copy">{detail.stage}</p>}
-            <button type="button" autoFocus className={`${cta} mt-2 cursor-pointer bg-ink text-white hover:bg-[#383835]`} onClick={() => dialog.current?.close()}>Close</button>
+      <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[min(560px,calc(100%-2rem))] overflow-auto rounded-[20px] border border-edge bg-white p-6 text-ink shadow-xl backdrop:bg-[#141a24]/65 sm:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <Eyebrow>{panel === 'contact' ? 'CONTACT' : 'RESEARCH & COMMUNITY'}</Eyebrow>
+          <button autoFocus type="button" aria-label="Close dialog" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg bg-paper text-2xl hover:bg-tint" onClick={() => dialog.current?.close()}>×</button>
+        </div>
+        <h2 id="dialog-title" className="mt-2 text-2xl font-bold">{details?.title}</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">{details?.description}</p>
+        {panel === 'contact' ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={phoneLink} className={primary}>Call {phone}</a>
+            <button type="button" className={`${outline} cursor-pointer`} onClick={async () => {
+              try { await navigator.clipboard.writeText(phone); setCopied(true) } catch { setCopied(false) }
+            }}>{copied ? 'Number copied' : 'Copy number'}</button>
           </div>
+        ) : (
+          <ul className="mt-5 grid gap-3">
+            {(panel === 'research' ? [
+              ['Peer-reviewed paper', 'Under review'],
+              ['NTU Singapore', 'Presentation accepted'],
+            ] : [
+              ['3600 Seconds of AI Ethics × Culture Lab', 'Coordinator · West Africa pilot'],
+            ]).map(([title, status]) => <li key={title} className="rounded-xl border border-edge bg-paper p-4"><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-sm text-muted">{status}</p></li>)}
+          </ul>
         )}
       </dialog>
     </div>
