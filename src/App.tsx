@@ -11,6 +11,13 @@ const stats = [
   ['1,600+', 'Clients supported'],
 ]
 
+const focusAreas = [
+  ['AI Product Building', 'Designing workflow products that help teams coordinate people, tools, and AI in everyday operations.'],
+  ['Responsible AI', 'Building with human oversight, accountability, and practical safeguards from the start.'],
+  ['AI Governance Research', 'Exploring institutional responsibility and readiness for responsible AI adoption.'],
+  ['Consulting & Leadership', 'Turning strategy into systems through hands-on leadership, training, and advisory work.'],
+]
+
 type Detail = { title: string; label: string; summary: string; detail: string; stage?: string }
 
 const ventures: Detail[] = [
@@ -28,6 +35,11 @@ const ventures: Detail[] = [
     label: 'Education Concept', title: 'Tizee EduOS', stage: 'Early requirements',
     summary: 'A proposed school operations application designed to improve coordination, administration, and day-to-day workflow visibility.',
     detail: 'Early requirements focus on the administrative side of running a school, including how staff see pending work, share responsibilities, and follow up on day-to-day tasks.',
+  },
+  {
+    label: 'Consulting Venture', title: 'Tizee Consult', stage: 'Founded 2025 · Nigeria',
+    summary: 'An education consultancy that supported 1,600+ clients with international education and career mobility guidance.',
+    detail: 'Tizee Consult helps clients explore international education opportunities and plan their next career steps.',
   },
 ]
 
@@ -76,6 +88,11 @@ const research: Detail[] = [
     label: 'Aug 2025 – Present', title: 'Peer Reviewer, Springer Nature',
     summary: 'Reviewing scholarship in Responsible AI, AI governance, philosophy of technology, and responsible innovation.',
     detail: 'The reviewing work spans how AI is governed, how technology shapes institutions, and what it means to innovate responsibly.',
+  },
+  {
+    label: 'Community · West Africa pilot', title: '3600 Seconds of AI Ethics × Culture Lab',
+    summary: 'Bringing researchers and practitioners together to discuss AI ethics, culture, and governance.',
+    detail: 'The West Africa pilot focuses on the regional impact of AI and the role of culture in conversations about responsible adoption.',
   },
 ]
 
@@ -230,6 +247,14 @@ export default function App() {
             <p>At Tizee AI Ops, I’m developing Tizee Flow — a workflow coordination product designed to help organisations manage enquiries, records, follow-ups, and AI-assisted operations with human oversight. I’m also leading discovery for Tizee PHC and Tizee EduOS, exploring how AI can support healthcare and education workflows responsibly.</p>
             <p>My research examines institutional responsibility for AI, especially in contexts where governance structures are still evolving. I’m interested in solutions that are not just innovative, but useful, accountable, and context-sensitive.</p>
           </div>
+          <ul aria-label="Focus areas" className="grid gap-4 sm:grid-cols-2 md:col-span-2 lg:grid-cols-4">
+            {focusAreas.map(([title, summary]) => (
+              <li key={title} className="flex flex-col gap-2 rounded border border-line bg-white p-5">
+                <h3 className="font-semi text-base font-semibold">{title}</h3>
+                <p className="font-normal-face text-sm leading-6 text-copy">{summary}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="ventures" className="bg-white">
@@ -238,9 +263,9 @@ export default function App() {
               <div className="flex flex-col gap-3.5">
                 <Heading label="02 / WHAT I'M BUILDING">Ventures &amp; products<br />in motion.</Heading>
               </div>
-              <p className="max-w-[340px] font-normal-face text-[16px] leading-[26px] text-copy">Early-stage products shaped by real workflow problems in operations, healthcare, and education.</p>
+              <p className="max-w-[340px] font-normal-face text-[16px] leading-[26px] text-copy">Products and ventures shaped by real needs in operations, healthcare, education, and career mobility.</p>
             </div>
-            <ul className="grid gap-5 md:grid-cols-3">
+            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {ventures.map((item) => (
                 <li key={item.title} className="group relative flex min-w-0 flex-col items-start gap-[18px] rounded border border-line bg-paper p-6 transition-colors hover:border-accent focus-within:border-accent xl:p-8">
                   <span className="rounded-full bg-[#faede8] px-[15px] py-[9px] font-medium-face text-[12px] leading-4 font-medium text-accent">{item.label}</span>
@@ -333,7 +358,7 @@ export default function App() {
 
       <footer className={`${wrap} pt-6 pb-3`}>
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-5 font-normal-face text-[13px] leading-[18px] text-muted">
-          <p>© 2026 Anthony Anthony Akpan</p>
+          <p>© {new Date().getFullYear()} Anthony Anthony Akpan</p>
           <p>Founder · AI Builder · Researcher</p>
         </div>
       </footer>
