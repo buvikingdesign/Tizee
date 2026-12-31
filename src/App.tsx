@@ -31,6 +31,24 @@ const ventures: Detail[] = [
   },
 ]
 
+const workflow: Detail[] = [
+  {
+    label: 'Automated', title: 'Enquiry intake & routing',
+    summary: 'Capture enquiries and route them to the right team for action.',
+    detail: 'The intake record gives the receiving team a place to track the request and its next step.',
+  },
+  {
+    label: 'Human approval required', title: 'AI-assisted response draft',
+    summary: 'A team member reviews the AI-assisted draft before the response is sent.',
+    detail: 'The reviewer can revise the draft or approve it for sending; the AI does not send a response on its own.',
+  },
+  {
+    label: 'Follow-up', title: 'Follow-up tracking & reporting',
+    summary: 'Track pending follow-ups and report on their progress in one place.',
+    detail: 'Teams can see which requests still need attention and which are ready to close.',
+  },
+]
+
 const experience = [
   ['Aug 2026 – Present', 'Tizee AI Ops · Muscat, Oman', 'Chief Executive Officer', 'Leading product direction for Tizee Flow and discovery for Tizee PHC and Tizee EduOS. Building workflow technology that coordinates people, AI tools, and operations with human oversight.'],
   ['May 2025 – Present', 'Tizee Consult Ltd · Nigeria', 'Founder / Project Manager', 'Founded an education consultancy supporting international education and career mobility. Advised 1,600+ clients, coordinated 6 mentorship programmes, and led a 23-member cross-functional team.'],
@@ -67,6 +85,31 @@ const contacts = [
   { label: 'LOCATION', text: 'Muscat, Oman (Open to relocation)' },
   { label: 'LINKEDIN', text: 'linkedin.com/in/anthony-akpan', href: 'https://www.linkedin.com/in/anthony-akpan' },
 ]
+
+const cv = [
+  'Anthony Anthony Akpan',
+  'Founder · AI Builder · Researcher',
+  ...contacts.map(({ text }) => text),
+  '',
+  'EXPERIENCE',
+  ...experience.map(([date, place, role, summary]) => `${role} | ${place} | ${date}\n${summary}\n`),
+  'SELECTED WORK',
+  ...ventures.map(({ title, summary }) => `${title} — ${summary}`),
+  '',
+  'RESEARCH & PUBLICATIONS',
+  ...research.map(({ label, title, summary }) => `${title} (${label}) — ${summary}`),
+].join('\n')
+
+function downloadCv() {
+  const url = URL.createObjectURL(new Blob([cv], { type: 'text/plain;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'Anthony-Akpan-CV.txt'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 const wrap = 'mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-[120px]'
 const sectionSpace = 'py-16 md:py-20 xl:py-[104px]'
@@ -145,6 +188,7 @@ export default function App() {
             <div className="flex flex-wrap gap-3.5 pt-2">
               <a href="#ventures" className={`${cta} bg-ink text-white hover:bg-[#383835]`}>View my work</a>
               <a href="#research" className={`${cta} border border-ink/25 hover:bg-[#efede7]`}>Read my research</a>
+              <button type="button" onClick={downloadCv} className={`${cta} cursor-pointer border border-ink/25 hover:bg-[#efede7]`}>Download my CV</button>
             </div>
             <dl className="flex flex-wrap gap-x-10 gap-y-4 pt-3 md:pt-5">
               {facts.map(([label, value]) => (
@@ -210,6 +254,20 @@ export default function App() {
                 </li>
               ))}
             </ul>
+            <section aria-labelledby="workflow-title" className="rounded border border-line bg-paper p-6 xl:p-8">
+              <h3 id="workflow-title" className="font-semi text-[22px] leading-8 font-semibold">Tizee Flow workflow preview</h3>
+              <p className="mt-2 text-sm leading-6 text-copy">Explore the steps in an example enquiry. This preview does not process live requests.</p>
+              <ol className="mt-5 grid gap-3 md:grid-cols-3">
+                {workflow.map((step, index) => (
+                  <li key={step.title} className="min-w-0">
+                    <button type="button" aria-haspopup="dialog" onClick={(event) => openDetail(step, event.currentTarget)} className="flex min-h-11 w-full cursor-pointer flex-col items-start gap-2 rounded border border-line bg-white p-4 text-left hover:border-ink/50 hover:bg-[#efede7]">
+                      <span className="font-medium-face text-xs leading-4 font-medium text-[#a13e25]">{index + 1} · {step.label}</span>
+                      <span className="font-semi text-sm leading-5 font-semibold">{step.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </section>
           </div>
         </section>
 
